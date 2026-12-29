@@ -9,6 +9,7 @@ import SwiftUI
 
 struct WeekProgressView: View {
     let sessions: [Session]
+    let targetMinutes: Int
     
     var totalSeconds: Double {
         sessions
@@ -16,7 +17,7 @@ struct WeekProgressView: View {
             .reduce(0, +)
     }
     
-    let targetSeconds: Double = 37.5 * 3600
+    var targetSeconds: Double { Double(targetMinutes) * 60 }
     
     var body: some View {
         HStack {

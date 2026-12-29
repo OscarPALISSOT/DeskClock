@@ -16,5 +16,6 @@ struct User: Decodable {
     let id: String
     let email: String
     let role: UserRole
+    let weekly_goal: Int?
     let created_at: Date
 }
