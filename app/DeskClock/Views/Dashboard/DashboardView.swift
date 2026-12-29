@@ -10,7 +10,7 @@ import SwiftUI
 struct DashboardView: View {
     @Environment(SessionViewModel.self) private var viewModel
     @Environment(LocationService.self) private var locationService
-    
+    @Environment(AuthService.self) private var authService
     
     var body: some View {
         NavigationStack {
@@ -30,12 +30,13 @@ struct DashboardView: View {
                         ProgressView().frame(maxWidth: .infinity)
                     }
                 } else {
-                    Section {
-                        WeekProgressView(sessions: viewModel.sessions)
-                    } header: {
-                        Text("Cette semaine")
+                    if let goal = authService.currentUser?.weekly_goal {
+                        Section {
+                            WeekProgressView(sessions: viewModel.sessions, targetMinutes: goal)
+                        } header: {
+                            Text("Cette semaine")
+                        }
                     }
-                    
                     Section {
                         ForEach(viewModel.sessions) { session in
                             SessionRowView(session: session)
@@ -64,9 +65,9 @@ struct DashboardView: View {
     }
 }
 
-
 #Preview {
     DashboardView()
         .environment(SessionViewModel())
         .environment(LocationService())
+        .environment(AuthService())
 }

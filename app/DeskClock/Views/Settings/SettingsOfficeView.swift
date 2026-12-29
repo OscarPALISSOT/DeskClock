@@ -1,3 +1,10 @@
+//
+//  SettingsOfficeView.swift
+//  DeskClock
+//
+//  Created by Oscar PALISSOT on 06/10/2026.
+//
+
 import SwiftUI
 import MapKit
 

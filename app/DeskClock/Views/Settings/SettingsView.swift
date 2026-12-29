@@ -17,6 +17,9 @@ struct SettingsView: View {
                     NavigationLink("Bureau") {
                         SettingsOfficeView()
                     }
+                    NavigationLink("Objectif hebdomadaire") {
+                        SettingsWeeklyGoalView(initialMinutes: authService.currentUser?.weekly_goal)
+                    }
                 }
                 if authService.currentUser?.role == .tester {
                     Section {

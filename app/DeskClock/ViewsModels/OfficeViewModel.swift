@@ -25,8 +25,6 @@ final class OfficeViewModel {
     var coordinate: CLLocationCoordinate2D?
     var addressQuery: String = ""
     
-    init() {}
-    
     func loadExistingOffice() async {
         isLoading = true
         defer { isLoading = false }
