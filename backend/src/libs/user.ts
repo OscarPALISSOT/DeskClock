@@ -1,6 +1,6 @@
 import type { Sql } from 'postgres';
-import type { User } from '../schemas/user.schema.js';
 import type { Office } from '../schemas/office.schema.js';
+import type { User } from '../schemas/user.schema.js';
 
 export async function getUserWithOffices(db: Sql, userId: string) {
   const [user] = await db<User[]>`

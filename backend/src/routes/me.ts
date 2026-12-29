@@ -1,14 +1,13 @@
 import type { FastifyInstance } from 'fastify';
-import { updateUserSchema, type User } from '../schemas/user.schema.js';
-import { camelToSnakeCase } from '../libs/utils.js';
 import { getUserWithOffices } from '../libs/user.js';
+import { camelToSnakeCase } from '../libs/utils.js';
+import { type User, updateUserSchema } from '../schemas/user.schema.js';
 
 export default async function meRoutes(app: FastifyInstance) {
   app.addHook('onRequest', app.authenticate);
 
   // GET /me
   app.get('/', async (request, reply) => {
-
     const result = await getUserWithOffices(app.db, request.user.sub);
 
     if (!result) {
@@ -24,7 +23,7 @@ export default async function meRoutes(app: FastifyInstance) {
     const body = updateUserSchema.parse(request.body);
 
     const columns = Object.fromEntries(
-      Object.entries(body).map(([key, value]) => [camelToSnakeCase(key), value]),
+      Object.entries(body).map(([key, value]) => [camelToSnakeCase(key), value])
     );
 
     await app.db<User[]>`
@@ -57,6 +56,6 @@ export default async function meRoutes(app: FastifyInstance) {
       return reply.status(404).send({ error: 'User not found' });
     }
 
-    return reply.status(204).send()
+    return reply.status(204).send();
   });
 }

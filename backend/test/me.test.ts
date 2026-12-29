@@ -247,7 +247,7 @@ describe('Me', () => {
       `;
       await app.db`
         INSERT INTO refresh_tokens (user_id, token_hash, expires_at)
-        VALUES (${userId}, ${'hash-' + userId}, now() + interval '7 days')
+        VALUES (${userId}, ${`hash-${userId}`}, now() + interval '7 days')
       `;
 
       const res = await app.inject({
